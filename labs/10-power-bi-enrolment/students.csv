@@ -1,0 +1,101 @@
+StudentID,Name,Age,Gender,Major
+1,Student1,22,Male,Chemistry
+2,Student2,23,Male,Physics
+3,Student3,18,Female,Computer Science
+4,Student4,22,Female,Mathematics
+5,Student5,18,Female,Physics
+6,Student6,25,Female,Computer Science
+7,Student7,24,Male,Physics
+8,Student8,22,Male,Chemistry
+9,Student9,18,Female,Chemistry
+10,Student10,18,Male,Chemistry
+11,Student11,20,Male,Chemistry
+12,Student12,22,Male,Physics
+13,Student13,18,Female,Physics
+14,Student14,23,Female,Computer Science
+15,Student15,24,Female,Physics
+16,Student16,24,Female,Computer Science
+17,Student17,23,Female,Computer Science
+18,Student18,23,Female,Computer Science
+19,Student19,19,Male,Physics
+20,Student20,21,Male,Physics
+21,Student21,22,Male,Chemistry
+22,Student22,23,Female,Computer Science
+23,Student23,25,Male,Physics
+24,Student24,25,Male,Mathematics
+25,Student25,21,Female,Physics
+26,Student26,23,Male,Mathematics
+27,Student27,25,Male,Mathematics
+28,Student28,24,Male,Chemistry
+29,Student29,18,Female,Chemistry
+30,Student30,22,Male,Chemistry
+31,Student31,19,Male,Mathematics
+32,Student32,18,Female,Chemistry
+33,Student33,18,Female,Computer Science
+34,Student34,20,Female,Physics
+35,Student35,22,Male,Mathematics
+36,Student36,25,Female,Physics
+37,Student37,20,Male,Computer Science
+38,Student38,18,Female,Physics
+39,Student39,21,Male,Chemistry
+40,Student40,18,Female,Computer Science
+41,Student41,23,Female,Computer Science
+42,Student42,25,Female,Mathematics
+43,Student43,23,Male,Mathematics
+44,Student44,18,Female,Mathematics
+45,Student45,19,Male,Mathematics
+46,Student46,21,Female,Computer Science
+47,Student47,25,Female,Chemistry
+48,Student48,18,Male,Computer Science
+49,Student49,19,Female,Chemistry
+50,Student50,25,Male,Computer Science
+51,Student51,19,Female,Physics
+52,Student52,25,Female,Mathematics
+53,Student53,25,Male,Chemistry
+54,Student54,19,Female,Mathematics
+55,Student55,23,Female,Physics
+56,Student56,19,Male,Chemistry
+57,Student57,23,Male,Mathematics
+58,Student58,22,Male,Mathematics
+59,Student59,25,Female,Computer Science
+60,Student60,21,Male,Chemistry
+61,Student61,24,Female,Computer Science
+62,Student62,20,Male,Chemistry
+63,Student63,25,Male,Physics
+64,Student64,23,Male,Chemistry
+65,Student65,25,Female,Mathematics
+66,Student66,23,Male,Computer Science
+67,Student67,18,Male,Physics
+68,Student68,25,Female,Computer Science
+69,Student69,24,Male,Mathematics
+70,Student70,24,Female,Chemistry
+71,Student71,22,Female,Computer Science
+72,Student72,21,Female,Physics
+73,Student73,18,Female,Mathematics
+74,Student74,23,Male,Chemistry
+75,Student75,20,Male,Mathematics
+76,Student76,25,Female,Computer Science
+77,Student77,23,Female,Mathematics
+78,Student78,22,Female,Physics
+79,Student79,19,Male,Chemistry
+80,Student80,21,Male,Physics
+81,Student81,24,Female,Physics
+82,Student82,21,Female,Computer Science
+83,Student83,19,Male,Chemistry
+84,Student84,24,Female,Mathematics
+85,Student85,18,Male,Chemistry
+86,Student86,21,Female,Chemistry
+87,Student87,20,Male,Computer Science
+88,Student88,23,Male,Physics
+89,Student89,19,Male,Mathematics
+90,Student90,22,Male,Chemistry
+91,Student91,21,Male,Physics
+92,Student92,19,Female,Mathematics
+93,Student93,19,Female,Physics
+94,Student94,24,Female,Computer Science
+95,Student95,24,Male,Mathematics
+96,Student96,23,Male,Mathematics
+97,Student97,19,Female,Chemistry
+98,Student98,22,Female,Chemistry
+99,Student99,24,Male,Chemistry
+100,Student100,21,Male,Physics
