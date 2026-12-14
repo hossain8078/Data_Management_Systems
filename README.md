@@ -1,42 +1,45 @@
-# Retail sales analytics
+# Data Management Systems
 
-**SQL Server · SSIS · Power BI**  
-January 2025 | 5 stores | 3 provinces | 6 products
+SQL Server, MongoDB and Power BI coursework by **Md Alamgir Hossain**.
 
-Which products drive revenue, and where do sales volumes tell a different story? This project follows 200 retail transactions from CSV files through a SQL Server star schema to a Power BI dashboard.
+## [Final project · Retail sales analytics](final-project-retail-sales/)
 
-[Source data](data/) · [SSIS project](ssis/) · [SQL schema](sql/01-schema.sql) · [Validation queries](sql/02-validate.sql)
+Follow 200 transactions from CSV imports through SSIS into a SQL Server star schema. The project guide explains the Power BI findings and how to reconcile source and warehouse totals.
 
-This repository contains the source data and warehouse pipeline. The Power BI workbook, dashboard export and illustrated PDF guides are distributed separately in the project archive. Steps 1–4 below use only the repository files.
+## Database labs
 
-## Dashboard findings
+The numbering follows the original submissions. Each lab is an independent exercise.
 
-The saved report shows **343.51K in sales** and **750 units sold**. Alberta leads with 156.30K in sales. Electronics accounts for 264 units, only nine more than stationery, yet generates substantially more revenue. The product breakdown points to high-priced laptops as the main driver.
+| Lab | Focus | What to explore |
+| --- | --- | --- |
+| [01 · Relational integrity](labs/01-relational-integrity/) | SQL Server | Create employee and timesheet tables, then compare a blocked deletion with a deletion matching no rows. |
+| [03 · Tables and payroll](labs/03-tables-and-payroll/) | SQL Server | Practise instructor CRUD and model earnings and deductions. |
+| [05 · SQL aggregation](labs/05-sql-aggregation/) | SQL Server | Analyse pay periods, hours and employee records with filters and aggregates. |
+| [07 · MongoDB CRUD](labs/07-mongodb-crud/) | MongoDB | Insert, update and delete a restaurant, then query nested fields. |
+| [09 · MongoDB queries](labs/09-mongodb-queries/) | MongoDB | Filter arrays, match patterns and sort results across boroughs. |
+| [10 · Student enrolment](labs/10-power-bi-enrolment/) | Power BI | Model 100 students, four courses and 400 enrolments. |
 
-## Data pipeline
+## [Midterm · Equipment rentals](midterm/equipment-management/)
 
-| Stage | Implementation |
-| --- | --- |
-| Source | `data/` contains the product catalogue and sales transactions. |
-| Transform | SSIS parses dates in C# script components, removes duplicate dimension values and looks up warehouse keys. |
-| Store | `FactSales` records transaction ID, price, quantity and sales amount. Foreign keys connect it to `DimDate`, `DimStore` and `DimProduct`. |
-| Analyse | Power BI compares sales and quantities by product, category, store, province and date. |
+Run the setup and solution scripts in order in an isolated database named `Midterm2025`. The exercises cover keys, relationships, rental payments, subqueries and joins. **Setup drops and recreates tables.**
 
-## Rebuild on Windows
+## Running the labs
 
-1. Create an empty SQL Server database named `FranchiseSales`. Run `sql/01-schema.sql` in SQL Server Management Studio.
-2. Open `ssis/SSIS Tutorial.sln` in Visual Studio with the Integration Services Projects extension. The project targets SQL Server 2025.
-3. Point both flat file connection managers to the CSVs under `data/`. The default folder is `C:\retail-sales\data`. Confirm that `LocalHost.FranchiseSales` connects to your SQL Server instance using Windows authentication.
-4. Run `RetailSales_ELT.dtsx` once against the empty tables. Check the dimension loads before reviewing the fact load. Run `sql/02-validate.sql` to compare totals, identify duplicate transactions and check sales calculations.
-5. **Optional, with the project archive.** Open `power-bi/retail-sales.pbix` in Power BI Desktop. Update the SQL Server connection in Data source settings before refreshing.
+**SQL Server** — Use disposable databases in SQL Server Management Studio. Run the numbered scripts in order within each lab. Lab 01 and the payroll exercise each create their own tables in a fresh `Employees` database. Lab 03 also uses `SaskPoly` for the instructor exercise. Lab 05 uses the employee and timesheet data from Lab 01. Run constraint tests individually. The original job-code example targets code 20, which is absent from the supplied seed rows. Employee identifiers in the SIN column are synthetic placeholders.
 
-## Data quality
+**MongoDB** — Import all four [JSON Lines files](labs/mongodb-data/) into an empty local collection. From the repository root, use PowerShell with MongoDB Database Tools and mongosh installed.
 
-The source has 200 unique transaction IDs. Of these, 43 lack a price and six lack a quantity, with one transaction missing both. The 152 rows with both values total **839 units and 375,411.81 in sales** before date validation and lookups.
+```powershell
+Get-ChildItem labs/mongodb-data/*.jsonl | Sort-Object Name | ForEach-Object {
+    mongoimport --db restaurant_lab --collection restaurants --file $_.FullName
+}
+mongosh restaurant_lab --eval "db.restaurants.countDocuments({})"
+mongosh restaurant_lab --file labs/07-mongodb-crud/restaurants.js
+mongosh restaurant_lab --file labs/09-mongodb-queries/restaurants.js
+```
 
-The dashboard totals differ from this baseline. Date parsing uses `DateTime.TryParse` with the local culture, so mixed date formats can produce different results across machines. Check rejected dates, unmatched keys and report filters before attributing the difference to a specific step.
+Expect 3,772 documents before running the exercises. Lab 07 writes to this collection. Use a fresh copy for repeat runs.
 
-## Project team
+**Power BI** — Import the three Lab 10 CSVs. Create one-to-many relationships from students to enrollments on StudentID and from courses to enrollments on CourseID. Put major on matrix rows, grade on columns and the count of EnrollmentID in values. Count distinct StudentID for student headcount. Counting enrolment rows gives 400 instead of 100.
 
-Md Alamgir Hossain and Md Moksudul Haque  
-Academic project · [MIT licence](LICENSE)
+[MIT licence](LICENSE)
