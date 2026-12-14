@@ -1,0 +1,12 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.ispac
+*.dtproj.user
+*.bak
+*.mdf
+*.ldf
+.pbi/localSettings.json
+.pbi/cache.abf
