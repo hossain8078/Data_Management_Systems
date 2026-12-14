@@ -1,14 +1,40 @@
 # Data Management Systems
 
-SQL Server, MongoDB and Power BI coursework by **Md Alamgir Hossain**.
+![SQL Server](https://img.shields.io/badge/SQL_Server-A4262C) ![SSIS](https://img.shields.io/badge/SSIS-305C91) ![MongoDB](https://img.shields.io/badge/MongoDB-116149) ![Power BI](https://img.shields.io/badge/Power_BI-F2C811) [![MIT licence](https://img.shields.io/badge/licence-MIT-475569)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/hossain8078/Data_Management_Systems)](https://github.com/hossain8078/Data_Management_Systems/commits/HEAD/)
+
+A database and analytics portfolio by [Md Alamgir Hossain](https://pmport.ca). Explore a retail data warehouse, six database labs and an equipment rental case study.
+
+[Repository map](#repository-map) · [Database labs](#database-labs) · [Setup](#running-the-labs) · [GitDiagram](https://gitdiagram.com/hossain8078/Data_Management_Systems) · [Open in GitHub.dev](https://github.dev/hossain8078/Data_Management_Systems)
 
 ## [Final project · Retail sales analytics](final-project-retail-sales/)
 
-Follow 200 transactions from CSV imports through SSIS into a SQL Server star schema. The project guide explains the Power BI findings and how to reconcile source and warehouse totals.
+Why did electronics generate substantially more revenue than stationery while selling only nine more units? Follow 200 transactions across five stores to see how laptop prices shaped the result.
+
+[Source CSVs](final-project-retail-sales/data/) → [SSIS transformations](final-project-retail-sales/ssis/) → [SQL Server schema](final-project-retail-sales/sql/01-schema.sql) → [Validation queries](final-project-retail-sales/sql/02-validate.sql)
+
+The [project guide](final-project-retail-sales/#dashboard-findings) summarizes the Power BI findings. The workbook and dashboard export are distributed separately.
+
+## Repository map
+
+```mermaid
+flowchart TD
+    R["Data Management Systems"] --> F["Retail sales project"]
+    R --> L["Database labs"]
+    R --> M["Midterm"]
+    F --> D["CSV data"]
+    F --> E["SSIS project"]
+    F --> S["SQL schema and checks"]
+    L --> A["SQL Server · 01, 03, 05"]
+    L --> B["MongoDB · 07, 09"]
+    L --> C["Power BI · 10"]
+    M --> Q["Equipment rentals"]
+    classDef category fill:#164e63,color:#fff,stroke:#0891b2
+    class F,L,M category
+```
 
 ## Database labs
 
-The numbering follows the original submissions. Each lab is an independent exercise.
+The numbering follows the original submissions. Lab 05 builds on the employee and timesheet data from Lab 01.
 
 | Lab | Focus | What to explore |
 | --- | --- | --- |
