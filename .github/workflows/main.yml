@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate datasets and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check MongoDB script syntax
+        run: |
+          node --check labs/07-mongodb-crud/restaurants.js
+          node --check labs/09-mongodb-queries/restaurants.js
+
+      - name: Validate source files
+        shell: python
+        run: |
+          import csv
+          import json
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          def check(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          project = Path("final-project-retail-sales")
+          for script in ["01-schema.sql", "02-validate.sql"]:
+              path = project / "sql" / script
+              check(path.read_bytes().strip(), f"{path} is empty")
+
+          packages = list((project / "ssis").rglob("*.dtsx"))
+          check(packages, "Missing SSIS packages")
+          for path in packages:
+              ElementTree.parse(path)
+
+          for folder, minimum in [(project / "data", 2), (Path("labs/10-power-bi-enrolment"), 3)]:
+              files = list(folder.rglob("*.csv"))
+              check(len(files) >= minimum, f"Missing CSV files in {folder}")
+              for path in files:
+                  with path.open(encoding="utf-8-sig", newline="") as stream:
+                      rows = csv.reader(stream, strict=True)
+                      header = next(rows, [])
+                      check(len(header) > 1, f"Invalid header in {path}")
+                      count = 0
+                      for row in rows:
+                          if not row:
+                              continue
+                          check(len(row) == len(header), f"{path}:{rows.line_num} wrong column count")
+                          count += 1
+                      check(count, f"No records in {path}")
+                      print(path, count)
+
+          documents = 0
+          for path in Path("labs/mongodb-data").glob("*.jsonl"):
+              with path.open(encoding="utf-8-sig") as stream:
+                  for line, record in enumerate(stream, 1):
+                      if record.strip():
+                          check(isinstance(json.loads(record), dict), f"{path}:{line} expected object")
+                          documents += 1
+          check(documents == 3772, f"Expected 3772 restaurants, found {documents}")
